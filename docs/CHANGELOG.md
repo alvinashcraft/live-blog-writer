@@ -2,6 +2,14 @@
 
 All notable changes to the "live-blog-writer" extension will be documented in this file.
 
+## [1.4.1] - 2026-07-19
+
+### 🔧 Changed
+
+- Updated TypeScript to the latest stable 6.x release
+- Updated runtime and development dependencies
+- Migrated the ESLint configuration to the current flat config format
+
 ## [1.4.0] - 2026-03-01
 
 ### ✨ Added
