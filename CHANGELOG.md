@@ -9,6 +9,7 @@ All notable changes to the "live-blog-writer" extension will be documented in th
 - Updated TypeScript to the latest stable 6.x release
 - Updated runtime and development dependencies
 - Migrated the ESLint configuration to the current flat config format
+- Added `npm run publish:all` to publish a packaged extension to both the Visual Studio Marketplace and Open VSX Registry
 
 ## [1.4.0] - 2026-03-01
 
