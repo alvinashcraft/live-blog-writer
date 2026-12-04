@@ -1,8 +1,10 @@
 # Live Blog Writer
 
-[![Version](https://img.shields.io/visual-studio-marketplace/v/alvinashcraft.live-blog-writer)](https://marketplace.visualstudio.com/items?itemName=alvinashcraft.live-blog-writer)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/alvinashcraft.live-blog-writer)](https://marketplace.visualstudio.com/items?itemName=alvinashcraft.live-blog-writer)
-[![Rating](https://img.shields.io/visual-studio-marketplace/r/alvinashcraft.live-blog-writer)](https://marketplace.visualstudio.com/items?itemName=alvinashcraft.live-blog-writer)
+[![VS Marketplace Version](https://vsmarketplacebadges.dev/version-short/alvinashcraft.live-blog-writer.svg)](https://marketplace.visualstudio.com/items?itemName=alvinashcraft.live-blog-writer)
+[![VS Marketplace Installs](https://vsmarketplacebadges.dev/installs-short/alvinashcraft.live-blog-writer.svg)](https://marketplace.visualstudio.com/items?itemName=alvinashcraft.live-blog-writer)
+[![VS Marketplace Rating](https://vsmarketplacebadges.dev/rating-short/alvinashcraft.live-blog-writer.svg)](https://marketplace.visualstudio.com/items?itemName=alvinashcraft.live-blog-writer&ssr=false#review-details)
+[![Open VSX Version](https://img.shields.io/open-vsx/v/alvinashcraft/live-blog-writer)](https://open-vsx.org/extension/alvinashcraft/live-blog-writer)
+[![Open VSX Downloads](https://img.shields.io/open-vsx/dt/alvinashcraft/live-blog-writer)](https://open-vsx.org/extension/alvinashcraft/live-blog-writer)
 
 A VS Code extension for writing and publishing blog posts with built-in HTML and Markdown editors. Supports WordPress, Blogger, Ghost, Substack, and Dev.to.
 

@@ -23,6 +23,11 @@ All notable changes to the "live-blog-writer" extension will be documented in th
 - Updated dependencies, resolving all runtime security advisories (axios 1.22, follow-redirects, markdown-it 15)
 - Updated dev tooling (ESLint, typescript-eslint, webpack, webpack-cli, ovsx, @vscode/test-electron, @vscode/vsce)
 - Removed `@types/markdown-it` (markdown-it 15 ships its own type definitions)
+- Resized the extension icon to 256×256 (from a 1.4 MB 1024×1024 PNG to 30 KB) to meet the Marketplace's 1 MB icon size limit
+
+### 📚 Documentation
+
+- Replaced the retired Shields.io Visual Studio Marketplace badges in the README with [vsmarketplacebadges.dev](https://vsmarketplacebadges.dev) badges and added Open VSX badges
 
 ## [1.4.1] - 2026-07-19
 
