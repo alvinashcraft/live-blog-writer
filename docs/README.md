@@ -23,8 +23,5 @@ This folder contains development and contributor documentation for the Live Blog
 
 ## OAuth Setup Documentation
 
-- **OAUTH_CREDENTIALS_SETUP.md** - Complete guide for OAuth credential management with Azure Key Vault
-- **OAUTH_SETUP_CHECKLIST.md** - Checklist for OAuth setup
-- **OAUTH_SETUP_QUICK_REFERENCE.md** - Quick reference for OAuth setup
-- **GOOGLE_OAUTH_SETUP.md** - User-facing guide for setting up Google OAuth
+- **GOOGLE_OAUTH_SETUP.md** - User-facing guide for creating and configuring your own Google OAuth client (required for Blogger)
 - **BLOGGER_OAUTH_SETUP.md** - Technical documentation for Blogger OAuth implementation

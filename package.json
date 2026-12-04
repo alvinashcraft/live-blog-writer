@@ -3,7 +3,7 @@
   "displayName": "Live Blog Writer",
   "description": "Blog writer extension with WYSIWYG and Markdown editors for VS Code. Publish to WordPress, Blogger, Ghost, Substack, and Dev.to. Supports localization, post templates, and multiple blogs.",
   "icon": "images/writerIcon.png",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "publisher": "alvinashcraft",
   "repository": {
     "type": "git",
@@ -233,7 +233,6 @@
     "compile:tsc": "tsc -p ./",
     "watch": "webpack --mode development --watch",
     "watch:tsc": "tsc -watch -p ./",
-    "inject-credentials": "node scripts/inject-credentials.js",
     "package:production": "webpack --mode production",
     "package:dev": "npm run compile:tsc",
     "pretest": "npm run compile:tsc && npm run lint",
@@ -249,23 +248,21 @@
     "publish:all:prerelease": "node scripts/publish-all.mjs --pre-release"
   },
   "devDependencies": {
-    "@types/markdown-it": "^14.1.2",
     "@types/node": "^20.19.43",
     "@types/vscode": "1.85.0",
-    "@typescript-eslint/eslint-plugin": "^8.64.0",
-    "@typescript-eslint/parser": "^8.64.0",
-    "@vscode/test-electron": "^3.0.0",
-    "@vscode/vsce": "^3.7.1",
-    "dotenv": "^17.4.2",
-    "eslint": "^10.7.0",
-    "ovsx": "^1.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^10.16.0",
+    "ovsx": "^1.4.0",
     "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
-    "webpack": "^5.108.4",
-    "webpack-cli": "^7.2.1"
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
   },
   "dependencies": {
-    "axios": "^1.18.1",
-    "markdown-it": "^14.3.0"
+    "axios": "^1.22.0",
+    "markdown-it": "^15.0.3"
   }
 }

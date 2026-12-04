@@ -3,10 +3,6 @@
 'use strict';
 
 const path = require('path');
-const webpack = require('webpack');
-
-// Load environment variables
-require('dotenv').config();
 
 /** @type {import('webpack').Configuration} */
 const config = {
@@ -25,12 +21,6 @@ const config = {
   resolve: {
     extensions: ['.ts', '.js']
   },
-  plugins: [
-    new webpack.DefinePlugin({
-      'INJECTED_CLIENT_ID': JSON.stringify(process.env.BLOGGER_OAUTH_CLIENT_ID || ''),
-      'INJECTED_CLIENT_SECRET': JSON.stringify(process.env.BLOGGER_OAUTH_CLIENT_SECRET || '')
-    })
-  ],
   module: {
     rules: [
       {

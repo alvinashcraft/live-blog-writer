@@ -89,7 +89,6 @@ Live Blog Writer is a VS Code extension that provides a WYSIWYG editor for creat
 - **docs/MULTI_BLOG_GUIDE.md**: Guide for multi-blog configuration
 - **docs/MIGRATION_GUIDE.md**: Migration guide from legacy settings
 - **docs/GOOGLE_OAUTH_SETUP.md**: OAuth setup for Blogger
-- **docs/OAUTH_CREDENTIALS_SETUP.md**: OAuth credentials configuration
 - **docs/SECURITY_SUMMARY.md**: Security practices and architecture
 - **docs/TESTING.md**: Testing guidelines and procedures
 - **docs/DEVELOPMENT.md**: This file - development overview
@@ -101,9 +100,10 @@ Live Blog Writer is a VS Code extension that provides a WYSIWYG editor for creat
 - **.vscode/extensions.json**: Recommended VS Code extensions
 - **tsconfig.json**: TypeScript compiler configuration
 - **.eslintrc.json**: Code linting rules
-- **webpack.config.js**: Webpack build configuration with DefinePlugin for credential injection
-- **.env**: Environment variables for OAuth client credentials (not committed)
-- **scripts/inject-credentials.js**: Legacy credential injection script (deprecated)
+- **webpack.config.js**: Webpack build configuration
+- **scripts/publish-all.mjs**: Publishes the packaged extension to the VS Marketplace and Open VSX
+
+> **Note**: OAuth client credentials are never bundled into the extension. Blogger users supply their own Google OAuth Client ID and Secret, which are stored in VS Code SecretStorage.
 
 ### Security ✓
 
@@ -115,7 +115,6 @@ Live Blog Writer is a VS Code extension that provides a WYSIWYG editor for creat
 - Template literal injection prevention with proper escaping
 - Proper error handling without exposing sensitive data
 - Content Security Policy for webview panels
-- TypeScript type safety with custom global declarations
 
 ### Code Quality ✓
 
@@ -125,7 +124,6 @@ Live Blog Writer is a VS Code extension that provides a WYSIWYG editor for creat
   - Extension entry point (extension.ts)
   - Service layer (WordPressService, BloggerService, GhostService, SubstackService, GoogleOAuthService, DraftManager)
   - UI layer (BlogEditorPanel, BlogConnectionsPanel)
-  - Type declarations (src/types/globals.d.ts)
 - Proper resource cleanup on dispose
 - Error handling with user-friendly messages
 - JSDoc documentation for complex functions
@@ -148,18 +146,15 @@ live-blog-writer/
 │   ├── ICON.md                     # Icon guidelines
 │   ├── MIGRATION_GUIDE.md          # Legacy settings migration
 │   ├── MULTI_BLOG_GUIDE.md         # Multi-blog configuration
-│   ├── OAUTH_CREDENTIALS_SETUP.md  # OAuth setup details
 │   ├── QUICKSTART.md               # Quick start guide
 │   ├── SECURITY_SUMMARY.md         # Security architecture
 │   └── TESTING.md                  # Testing guidelines
 ├── images/                         # Extension images
 │   └── writerIcon.png              # Extension icon
 ├── scripts/                        # Build scripts
-│   └── inject-credentials.js       # Legacy credential injection (deprecated)
+│   └── publish-all.mjs             # Publish to VS Marketplace and Open VSX
 ├── src/
 │   ├── extension.ts                # Extension entry point
-│   ├── types/
-│   │   └── globals.d.ts            # TypeScript global declarations
 │   ├── services/
 │   │   ├── BloggerService.ts       # Blogger API client
 │   │   ├── DraftManager.ts         # Local draft management
@@ -174,7 +169,6 @@ live-blog-writer/
 │   └── extension.js                # Bundled extension code
 ├── out/                            # TypeScript compilation output (tsc)
 ├── node_modules/                   # Dependencies (gitignored)
-├── .env                            # OAuth credentials (not committed)
 ├── .eslintrc.json                  # ESLint configuration
 ├── .gitignore                      # Git ignore rules
 ├── .vscodeignore                   # Extension package ignore
@@ -200,7 +194,6 @@ live-blog-writer/
   - webpack@5.103.0 (Module bundler)
   - webpack-cli@6.0.1 (Webpack command line)
   - ts-loader@9.5.4 (TypeScript loader for webpack)
-  - dotenv@17.2.3 (Environment variable loading)
   - eslint@8.54.0 (Code linting)
   - @typescript-eslint/eslint-plugin@6.13.0 (TS linting rules)
   - @typescript-eslint/parser@6.13.0 (TS parser for ESLint)

@@ -2,6 +2,28 @@
 
 All notable changes to the "live-blog-writer" extension will be documented in this file.
 
+## [1.4.2] - 2026-12-04
+
+### 🔒 Security
+
+- **Removed bundled Google OAuth client credentials**: The Blogger OAuth client secret was previously compiled into the published extension package. The extension no longer embeds any OAuth client credentials.
+
+### ⚠️ Breaking Changes
+
+- **Blogger users must now supply their own Google OAuth client**: Create a Client ID and Client Secret by following the [Google OAuth Setup Guide](docs/GOOGLE_OAUTH_SETUP.md), then run "Live Blog Writer: Set Blogger OAuth Credentials". Credentials are stored in VS Code SecretStorage.
+- Existing Blogger sign-ins made with the previously bundled credentials will need to be re-established with your own OAuth client.
+
+### 🔧 Changed
+
+- Renamed the "Set Custom Blogger Credentials (Advanced)" command to "Set Blogger OAuth Credentials" and replaced "Revert to Default" with "Remove Credentials"
+- The startup warning for Blogger now offers to configure credentials directly
+- Added missing translations for the "Blogger OAuth credentials are not configured" error, the Dev.to publish success message (without URL), and "Unknown error"
+- Removed the build-time credential injection (webpack `DefinePlugin`, `scripts/inject-credentials.js`, `scripts/get-secrets-from-keyvault.ps1`, `.env.example`) and the `dotenv` dev dependency
+- Removed the obsolete Azure Key Vault credential injection docs
+- Updated dependencies, resolving all runtime security advisories (axios 1.22, follow-redirects, markdown-it 15)
+- Updated dev tooling (ESLint, typescript-eslint, webpack, webpack-cli, ovsx, @vscode/test-electron, @vscode/vsce)
+- Removed `@types/markdown-it` (markdown-it 15 ships its own type definitions)
+
 ## [1.4.1] - 2026-07-19
 
 ### 🔧 Changed

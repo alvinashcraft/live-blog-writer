@@ -51,8 +51,6 @@ Thank you for your interest in contributing to Live Blog Writer! This document p
 live-blog-writer/
 ├── src/
 │   ├── extension.ts                    # Main extension entry point
-│   ├── types/
-│   │   └── globals.d.ts                # TypeScript global declarations
 │   ├── services/
 │   │   ├── WordPressService.ts         # WordPress REST API client
 │   │   ├── BloggerService.ts           # Blogger API v3 client
@@ -66,7 +64,7 @@ live-blog-writer/
 ├── dist/                               # Webpack bundled output (generated)
 ├── out/                                # TypeScript compiled output (dev only)
 ├── scripts/
-│   └── inject-credentials.js           # (Deprecated) OAuth credential injection
+│   └── publish-all.mjs                 # Publish to VS Marketplace and Open VSX
 ├── webpack.config.js                   # Webpack configuration
 ├── package.json                        # Extension manifest
 ├── tsconfig.json                       # TypeScript configuration

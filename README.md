@@ -86,9 +86,9 @@ The visual interface provides:
 
 #### Blogger
 
-- **Requirements**: Blog ID
-- **Command**: "Live Blog Writer: Authenticate with Blogger"
-- **Note**: Requires Google authentication
+- **Requirements**: Blog ID, your own Google OAuth Client ID and Client Secret
+- **Commands**: "Live Blog Writer: Set Blogger OAuth Credentials", then "Live Blog Writer: Authenticate with Blogger"
+- **Setup**: See the [Google OAuth Setup Guide](docs/GOOGLE_OAUTH_SETUP.md) to create your OAuth client
 
 #### Ghost
 
@@ -326,15 +326,17 @@ Run the command:
 1. Type "Live Blog Writer: Set WordPress Password"
 1. Enter your WordPress application password (not your regular password)
 
-### "OAuth credentials not configured"
+### "Blogger OAuth credentials are not configured"
 
-This means the extension's OAuth credentials are not properly set up. This typically only happens if you're building from source. For regular users, the extension includes built-in credentials.
+Starting with v1.4.2, Live Blog Writer no longer bundles Google OAuth credentials. To use Blogger, create your own Google OAuth client and configure it:
 
-**For Developers**: If you're building from source, see [`OAUTH_CREDENTIALS_SETUP.md`](docs/OAUTH_CREDENTIALS_SETUP.md) for complete setup instructions including Azure Key Vault integration.
+1. Follow the [Google OAuth Setup Guide](docs/GOOGLE_OAUTH_SETUP.md) to create a Client ID and Client Secret
+1. Run "Live Blog Writer: Set Blogger OAuth Credentials" and paste them
+1. Run "Live Blog Writer: Authenticate with Blogger"
 
 ### "Access blocked: authorization error" or "Error 401: invalid_client"
 
-If you're using custom credentials:
+If you see this error with your OAuth client:
 
 - Verify the Blogger API v3 is enabled in your Google Cloud project
 - Check that the redirect URI `http://localhost:54321/callback` is added correctly
@@ -372,8 +374,6 @@ npm install
 npm run compile
 ```
 
-**Note for Production Builds**: To include OAuth credentials in the packaged extension, see [`OAUTH_CREDENTIALS_SETUP.md`](docs/OAUTH_CREDENTIALS_SETUP.md) for instructions on setting up Azure Key Vault integration.
-
 ### Running the Extension
 
 1. Open the project in VS Code
@@ -388,7 +388,6 @@ npm test
 
 ### Developer Documentation
 
-- [`docs/OAUTH_CREDENTIALS_SETUP.md`](docs/OAUTH_CREDENTIALS_SETUP.md) - Complete guide for OAuth credential management with Azure Key Vault
 - [`docs/GOOGLE_OAUTH_SETUP.md`](docs/GOOGLE_OAUTH_SETUP.md) - User-facing guide for setting up Google OAuth
 - [`docs/BLOGGER_OAUTH_SETUP.md`](docs/BLOGGER_OAUTH_SETUP.md) - Technical documentation for Blogger OAuth implementation
 - [`docs/QUICKSTART.md`](docs/QUICKSTART.md) - Quick start guide for new users
