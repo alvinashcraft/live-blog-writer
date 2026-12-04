@@ -17,6 +17,7 @@ All notable changes to the "live-blog-writer" extension will be documented in th
 
 - Renamed the "Set Custom Blogger Credentials (Advanced)" command to "Set Blogger OAuth Credentials" and replaced "Revert to Default" with "Remove Credentials"
 - The startup warning for Blogger now offers to configure credentials directly
+- Added missing translations for the "Blogger OAuth credentials are not configured" error, the Dev.to publish success message (without URL), and "Unknown error"
 - Removed the build-time credential injection (webpack `DefinePlugin`, `scripts/inject-credentials.js`, `scripts/get-secrets-from-keyvault.ps1`, `.env.example`) and the `dotenv` dev dependency
 - Removed the obsolete Azure Key Vault credential injection docs
 - Updated dependencies, resolving all runtime security advisories (axios 1.22, follow-redirects, markdown-it 15)

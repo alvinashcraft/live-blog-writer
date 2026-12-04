@@ -5,7 +5,9 @@ import axios from 'axios';
 
 // OAuth client credentials are never bundled with the extension. Each user supplies their own
 // Google OAuth client, which is stored in VS Code SecretStorage.
-const CREDENTIALS_NOT_CONFIGURED_MESSAGE = 'Blogger OAuth credentials are not configured. Run "Live Blog Writer: Set Blogger OAuth Credentials" to add your own Google OAuth Client ID and Client Secret.';
+function credentialsNotConfiguredError(): Error {
+    return new Error(vscode.l10n.t('Blogger OAuth credentials are not configured. Run "Live Blog Writer: Set Blogger OAuth Credentials" to add your own Google OAuth Client ID and Client Secret.'));
+}
 
 const OAUTH_REDIRECT_URI = 'http://localhost:54321/callback';
 const OAUTH_SCOPES = ['https://www.googleapis.com/auth/blogger'];
@@ -32,7 +34,7 @@ export class GoogleOAuthService {
     private async getClientId(): Promise<string> {
         const clientId = await this.context.secrets.get(CLIENT_ID_STORAGE_KEY);
         if (!clientId) {
-            throw new Error(CREDENTIALS_NOT_CONFIGURED_MESSAGE);
+            throw credentialsNotConfiguredError();
         }
         return clientId;
     }
@@ -40,7 +42,7 @@ export class GoogleOAuthService {
     private async getClientSecret(): Promise<string> {
         const clientSecret = await this.context.secrets.get(CLIENT_SECRET_STORAGE_KEY);
         if (!clientSecret) {
-            throw new Error(CREDENTIALS_NOT_CONFIGURED_MESSAGE);
+            throw credentialsNotConfiguredError();
         }
         return clientSecret;
     }
@@ -75,7 +77,7 @@ export class GoogleOAuthService {
         }
 
         if (!(await this.hasClientCredentials())) {
-            throw new Error(CREDENTIALS_NOT_CONFIGURED_MESSAGE);
+            throw credentialsNotConfiguredError();
         }
 
         // Start OAuth flow with PKCE
