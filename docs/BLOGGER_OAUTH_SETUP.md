@@ -29,7 +29,12 @@ The extension was previously using API keys for Blogger authentication, which on
 
 ### First-Time Setup
 
-**Prerequisites**: The extension includes built-in OAuth credentials, so end users don't need to create their own. Advanced users can optionally set custom credentials if desired.
+**Prerequisites**: As of v1.4.2, the extension no longer bundles OAuth client credentials. Each user must create their own Google OAuth client. See [GOOGLE_OAUTH_SETUP.md](GOOGLE_OAUTH_SETUP.md) for step-by-step instructions.
+
+1. **Configure your Google OAuth client**:
+   - Run: "Live Blog Writer: Set Blogger OAuth Credentials"
+   - Paste your Client ID from Google Cloud Console
+   - Paste your Client Secret
 
 1. **Configure Blogger Blog ID**:
    - Open VS Code Settings
@@ -43,13 +48,6 @@ The extension was previously using API keys for Blogger authentication, which on
    - Your browser will open to Google's sign-in page
    - Sign in with your Google account and grant permissions
    - Return to VS Code - authentication tokens are securely stored
-
-**Advanced**: To use custom OAuth credentials instead of the built-in ones:
-
-- Run: "Live Blog Writer: Set Custom Blogger Credentials (Advanced)"
-- Paste your Client ID from Google Cloud Console
-- Paste your Client Secret
-- See [GOOGLE_OAUTH_SETUP.md](GOOGLE_OAUTH_SETUP.md) for creating credentials
 
 ### Publishing Posts
 

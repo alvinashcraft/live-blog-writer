@@ -178,7 +178,7 @@ If you were using the extension before multi-blog support:
 ### Blogger Commands
 
 - **Authenticate with Blogger** - Sign in with Google for Blogger
-- **Set Custom Blogger Credentials** - Use your own OAuth credentials (Advanced)
+- **Set Blogger OAuth Credentials** - Configure your own Google OAuth client (required for Blogger)
 
 ## Tips
 

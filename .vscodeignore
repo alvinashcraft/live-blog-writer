@@ -17,9 +17,4 @@ scripts/**
 node_modules/**
 .env
 .env.*
-!.env.example
-# Exclude build scripts for security - contains credential injection logic that should not be distributed
-scripts/**
 .github/**
-OAUTH_CREDENTIALS_SETUP.md
-OAUTH_SETUP_QUICK_REFERENCE.md

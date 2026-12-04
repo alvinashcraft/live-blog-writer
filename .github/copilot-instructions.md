@@ -31,11 +31,9 @@ src/
 │   ├── DevToService.ts            # Dev.to API client
 │   ├── GoogleOAuthService.ts      # OAuth 2.0 with PKCE (S256) for Blogger
 │   └── DraftManager.ts            # Local draft storage and management
-├── webview/                       # Webview panels
-│   ├── BlogEditorPanel.ts         # Main blog post editor webview
-│   └── BlogConnectionsPanel.ts    # Blog management UI webview
-└── types/
-    └── globals.d.ts               # TypeScript global type declarations
+└── webview/                       # Webview panels
+    ├── BlogEditorPanel.ts         # Main blog post editor webview
+    └── BlogConnectionsPanel.ts    # Blog management UI webview
 
 dist/        # Webpack bundled output (production)
 out/         # TypeScript compiled output (development only)
@@ -78,7 +76,7 @@ docs/        # Documentation (guides, setup instructions, etc.)
 1. **Types**: Shared types defined in `src/types/` or within relevant service files
 1. **Secrets**: NEVER commit secrets, API keys, or credentials
    - Use VS Code SecretStorage API for secure storage
-   - Use environment variables for local development (`.env.example` provided)
+   - NEVER bundle OAuth client secrets into the extension; users supply their own Blogger OAuth client
 
 ### Security
 
@@ -185,7 +183,7 @@ More paragraph text.
 1. Use Blogger API v3
 1. OAuth 2.0 with PKCE required
 1. Tags and categories combined as "labels"
-1. OAuth credentials managed via Azure Key Vault (production) or environment variables (dev)
+1. Users supply their own Google OAuth Client ID/Secret (stored in SecretStorage); none are bundled
 
 ### Ghost
 

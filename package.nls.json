@@ -2,7 +2,7 @@
   "command.newPost.title": "New Blog Post",
   "command.publishPost.title": "Publish Post",
   "command.setWordPressPassword.title": "Set WordPress Password",
-  "command.setBloggerClientId.title": "Set Custom Blogger Credentials (Advanced)",
+  "command.setBloggerClientId.title": "Set Blogger OAuth Credentials",
   "command.authenticateBlogger.title": "Authenticate with Blogger",
   "command.openRecentDraft.title": "Open Recent Draft",
   "command.manageDrafts.title": "Manage Drafts",

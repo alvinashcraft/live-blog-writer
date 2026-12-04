@@ -111,34 +111,22 @@ export function activate(context: vscode.ExtensionContext) {
         }
     });
 
-    // Register command to set custom Blogger OAuth credentials (optional - for advanced users)
+    // Register command to set the user's own Blogger (Google) OAuth client credentials
     let setBloggerClientIdCommand = vscode.commands.registerCommand('live-blog-writer.setBloggerClientId', async () => {
-        const isUsingCustom = await googleOAuthService.isUsingCustomCredentials();
-        
-        if (isUsingCustom) {
+        if (await googleOAuthService.hasClientCredentials()) {
             const action = await vscode.window.showWarningMessage(
                 vscode.l10n.t('You are currently using custom OAuth credentials. What would you like to do?'),
                 vscode.l10n.t('Update Credentials'),
-                vscode.l10n.t('Revert to Default'),
+                vscode.l10n.t('Remove Credentials'),
                 vscode.l10n.t('Cancel')
             );
 
-            if (action === vscode.l10n.t('Revert to Default')) {
-                await googleOAuthService.clearCustomClientCredentials();
+            if (action === vscode.l10n.t('Remove Credentials')) {
+                await googleOAuthService.clearClientCredentials();
                 await googleOAuthService.clearAuthentication();
-                vscode.window.showInformationMessage(vscode.l10n.t('Reverted to default OAuth credentials. Please re-authenticate.'));
+                vscode.window.showInformationMessage(vscode.l10n.t('Blogger OAuth credentials removed.'));
                 return;
             } else if (action !== vscode.l10n.t('Update Credentials')) {
-                return;
-            }
-        } else {
-            const proceed = await vscode.window.showInformationMessage(
-                vscode.l10n.t('This extension comes with built-in OAuth credentials. You only need custom credentials if you want to use your own Google Cloud project.\n\nDo you want to set up custom credentials?'),
-                vscode.l10n.t('Yes'),
-                vscode.l10n.t('No')
-            );
-
-            if (proceed !== vscode.l10n.t('Yes')) {
                 return;
             }
         }
@@ -176,7 +164,7 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
-        await googleOAuthService.setCustomClientCredentials(clientId, clientSecret);
+        await googleOAuthService.setClientCredentials(clientId, clientSecret);
         await googleOAuthService.clearAuthentication();
         vscode.window.showInformationMessage(vscode.l10n.t('Custom OAuth credentials saved. Please re-authenticate with your credentials.'));
     });
@@ -1489,18 +1477,16 @@ async function checkBloggerCredentials(context: vscode.ExtensionContext) {
             return;
         }
 
-        // Check if user is already authenticated or using custom credentials
-        const hasCredentials = await googleOAuthService.isAuthenticated();
-        const isUsingCustom = await googleOAuthService.isUsingCustomCredentials();
-        
-        // Only show warning if not authenticated AND not using custom credentials AND default credentials are missing
-        if (!hasCredentials && !isUsingCustom && !googleOAuthService.hasDefaultCredentials()) {
+        if (!(await googleOAuthService.hasClientCredentials())) {
             vscode.window.showWarningMessage(
-                vscode.l10n.t('Blogger OAuth credentials are not configured. Blogger blog functionality will not work. Please contact the extension maintainer or configure custom OAuth credentials.'),
+                vscode.l10n.t('Blogger requires your own Google OAuth Client ID and Client Secret, which are no longer bundled with Live Blog Writer. Configure them to continue publishing to Blogger.'),
+                vscode.l10n.t('Configure Credentials'),
                 vscode.l10n.t('Learn More')
             ).then(selection => {
-                if (selection === vscode.l10n.t('Learn More')) {
-                    vscode.env.openExternal(vscode.Uri.parse('https://github.com/alvinashcraft/live-blog-writer/blob/main/docs/OAUTH_CREDENTIALS_SETUP.md'));
+                if (selection === vscode.l10n.t('Configure Credentials')) {
+                    vscode.commands.executeCommand('live-blog-writer.setBloggerClientId');
+                } else if (selection === vscode.l10n.t('Learn More')) {
+                    vscode.env.openExternal(vscode.Uri.parse('https://github.com/alvinashcraft/live-blog-writer/blob/main/docs/GOOGLE_OAUTH_SETUP.md'));
                 }
             });
         }

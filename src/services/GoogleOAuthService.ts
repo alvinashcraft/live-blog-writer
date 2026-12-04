@@ -3,11 +3,9 @@ import * as http from 'http';
 import * as crypto from 'crypto';
 import axios from 'axios';
 
-// Default OAuth credentials for the extension
-// These are embedded for ease of use. Advanced users can override via settings.
-// Note: For desktop apps, the client secret cannot be truly "secret" - this is expected by OAuth providers
-const DEFAULT_CLIENT_ID = typeof INJECTED_CLIENT_ID !== 'undefined' ? INJECTED_CLIENT_ID : 'YOUR_CLIENT_ID_HERE';
-const DEFAULT_CLIENT_SECRET = typeof INJECTED_CLIENT_SECRET !== 'undefined' ? INJECTED_CLIENT_SECRET : 'YOUR_CLIENT_SECRET_HERE';
+// OAuth client credentials are never bundled with the extension. Each user supplies their own
+// Google OAuth client, which is stored in VS Code SecretStorage.
+const CREDENTIALS_NOT_CONFIGURED_MESSAGE = 'Blogger OAuth credentials are not configured. Run "Live Blog Writer: Set Blogger OAuth Credentials" to add your own Google OAuth Client ID and Client Secret.';
 
 const OAUTH_REDIRECT_URI = 'http://localhost:54321/callback';
 const OAUTH_SCOPES = ['https://www.googleapis.com/auth/blogger'];
@@ -31,70 +29,39 @@ interface TokenResponse {
 export class GoogleOAuthService {
     constructor(private context: vscode.ExtensionContext) {}
 
-    /**
-     * Check if default OAuth credentials are configured (injected at build time)
-     */
-    hasDefaultCredentials(): boolean {
-        return DEFAULT_CLIENT_ID !== 'YOUR_CLIENT_ID_HERE' && 
-               DEFAULT_CLIENT_ID !== '' &&
-               DEFAULT_CLIENT_SECRET !== 'YOUR_CLIENT_SECRET_HERE' &&
-               DEFAULT_CLIENT_SECRET !== '';
-    }
-
-    /**
-     * Get OAuth Client ID - uses custom if set, otherwise default
-     */
     private async getClientId(): Promise<string> {
-        const customClientId = await this.context.secrets.get(CLIENT_ID_STORAGE_KEY);
-        if (customClientId) {
-            return customClientId;
+        const clientId = await this.context.secrets.get(CLIENT_ID_STORAGE_KEY);
+        if (!clientId) {
+            throw new Error(CREDENTIALS_NOT_CONFIGURED_MESSAGE);
         }
-        
-        // Use default embedded client ID
-        if (DEFAULT_CLIENT_ID === 'YOUR_CLIENT_ID_HERE') {
-            throw new Error('OAuth Client ID not configured. Please set up credentials.');
-        }
-        return DEFAULT_CLIENT_ID;
+        return clientId;
     }
 
-    /**
-     * Get OAuth Client Secret - uses custom if set, otherwise default
-     */
     private async getClientSecret(): Promise<string> {
-        const customClientSecret = await this.context.secrets.get(CLIENT_SECRET_STORAGE_KEY);
-        if (customClientSecret) {
-            return customClientSecret;
+        const clientSecret = await this.context.secrets.get(CLIENT_SECRET_STORAGE_KEY);
+        if (!clientSecret) {
+            throw new Error(CREDENTIALS_NOT_CONFIGURED_MESSAGE);
         }
-        
-        // Use default embedded client secret
-        if (DEFAULT_CLIENT_SECRET === 'YOUR_CLIENT_SECRET_HERE') {
-            throw new Error('OAuth Client Secret not configured. This is a build configuration issue: the extension was packaged without valid OAuth credentials. Please contact the extension author or maintainer.');
-        }
-        return DEFAULT_CLIENT_SECRET;
+        return clientSecret;
     }
 
     /**
-     * Set custom OAuth Client ID and Secret (optional - for advanced users)
+     * Store the user's Google OAuth Client ID and Secret
      */
-    async setCustomClientCredentials(clientId: string, clientSecret: string): Promise<void> {
-        await this.context.secrets.store(CLIENT_ID_STORAGE_KEY, clientId);
-        await this.context.secrets.store(CLIENT_SECRET_STORAGE_KEY, clientSecret);
+    async setClientCredentials(clientId: string, clientSecret: string): Promise<void> {
+        await this.context.secrets.store(CLIENT_ID_STORAGE_KEY, clientId.trim());
+        await this.context.secrets.store(CLIENT_SECRET_STORAGE_KEY, clientSecret.trim());
     }
 
-    /**
-     * Clear custom OAuth credentials (revert to defaults)
-     */
-    async clearCustomClientCredentials(): Promise<void> {
+    async clearClientCredentials(): Promise<void> {
         await this.context.secrets.delete(CLIENT_ID_STORAGE_KEY);
         await this.context.secrets.delete(CLIENT_SECRET_STORAGE_KEY);
     }
 
-    /**
-     * Check if using custom credentials
-     */
-    async isUsingCustomCredentials(): Promise<boolean> {
-        const customClientId = await this.context.secrets.get(CLIENT_ID_STORAGE_KEY);
-        return customClientId !== undefined;
+    async hasClientCredentials(): Promise<boolean> {
+        const clientId = await this.context.secrets.get(CLIENT_ID_STORAGE_KEY);
+        const clientSecret = await this.context.secrets.get(CLIENT_SECRET_STORAGE_KEY);
+        return !!clientId && !!clientSecret;
     }
 
     /**
@@ -105,6 +72,10 @@ export class GoogleOAuthService {
         const cachedToken = await this.getCachedToken();
         if (cachedToken) {
             return cachedToken;
+        }
+
+        if (!(await this.hasClientCredentials())) {
+            throw new Error(CREDENTIALS_NOT_CONFIGURED_MESSAGE);
         }
 
         // Start OAuth flow with PKCE

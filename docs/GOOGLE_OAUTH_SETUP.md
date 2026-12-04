@@ -1,6 +1,6 @@
 # Setting Up Google OAuth Credentials for Blogger
 
-To use the Blogger functionality in this extension, you need to create OAuth 2.0 credentials in Google Cloud Console.
+To use the Blogger functionality in this extension, you need to create your own OAuth 2.0 credentials in Google Cloud Console. Starting with v1.4.2, Live Blog Writer no longer ships with built-in OAuth credentials.
 
 ## Step-by-Step Guide
 
@@ -61,7 +61,7 @@ To use the Blogger functionality in this extension, you need to create OAuth 2.0
 
 1. Open VS Code
 1. Open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on Mac)
-1. Run: **"Live Blog Writer: Set Blogger Credentials"**
+1. Run: **"Live Blog Writer: Set Blogger OAuth Credentials"**
 1. Paste the **Client ID** you copied from step 4
 1. Press Enter
 1. Paste the **Client Secret**
