@@ -1319,7 +1319,11 @@ async function publishToGhost(postData: any, blogConfig: BlogConfig, context: vs
         vscode.window.showInformationMessage(vscode.l10n.t('Post updated successfully on {0}!\nURL: {1}', blogConfig.name, result.url));
     } else {
         const result = await service.createPost(postData.title, postData.content, options);
-        const ghostStatusMessage = status === 'draft' ? vscode.l10n.t('saved as draft') : status;
+        const ghostStatusMessage = {
+            draft: vscode.l10n.t('saved as draft'),
+            published: vscode.l10n.t('published'),
+            scheduled: vscode.l10n.t('scheduled')
+        }[status];
         vscode.window.showInformationMessage(
             vscode.l10n.t('Post {0} successfully to {1}!\nURL: {2}', ghostStatusMessage, blogConfig.name, result.url)
         );

@@ -1,56 +1,25 @@
-# GitHub Actions Setup
+# Publishing Live Blog Writer
 
-This workflow builds and packages the VS Code extension with embedded OAuth credentials from Azure Key Vault.
+[Publish Extension](publish.yml) publishes one VSIX to Visual Studio Marketplace and Open VSX using GitHub Actions OIDC. Neither registry needs a stored publishing token in GitHub.
 
-## Required GitHub Secrets
+## Release process
 
-Configure these secrets in your GitHub repository (Settings → Secrets and variables → Actions):
+1. Update the version in [`package.json`](../../package.json) and the [changelog](../../CHANGELOG.md), run `npm test` and `npm run package`, and merge to `main`.
+1. In [GitHub Releases](https://github.com/alvinashcraft/live-blog-writer/releases/new), choose **Create new tag** (for example, `v1.5.0`) targeting the merged commit. Select **Set as a pre-release** if appropriate, then publish the release. No separate tag push is needed.
+1. Approve the `publish` environment deployments when prompted. The workflow checks the tag against the manifest, runs the tests, packages once, publishes to Marketplace and then Open VSX, and attaches the same VSIX to the release.
+1. Verify both registry listings and the attached VSIX. After the first successful OIDC release, retire any old publishing tokens that are no longer needed.
 
-### 1. AZURE_CREDENTIALS
+If a publish step fails, **Re-run failed jobs** to resume without repeating a successful publication. **Run workflow** in Actions is also a live publish, not a dry run. It accepts a pre-release option and does not attach a release asset.
 
-Service principal credentials for Azure authentication. Create a service principal:
+## Trusted Publishing settings
 
-```bash
-az ad sp create-for-rbac --name "github-actions-live-blog-writer" \
-  --role reader \
-  --scopes /subscriptions/{subscription-id}/resourceGroups/{resource-group} \
-  --sdk-auth
-```
+Use the same identity in [Marketplace publisher management](https://marketplace.visualstudio.com/manage) under **Trusted Publishing** and [Open VSX](https://open-vsx.org/) under **Settings > Trusted Publishers**:
 
-Copy the entire JSON output and add as `AZURE_CREDENTIALS` secret.
+| Field | Value |
+| --- | --- |
+| Repository owner | `alvinashcraft` |
+| Repository | `live-blog-writer` |
+| Workflow filename | `publish.yml` |
+| GitHub environment | `publish` |
 
-### 2. AZURE_KEYVAULT_NAME
-
-The name of your Azure Key Vault (e.g., `live-blog-writer-kv`).
-
-Add as `AZURE_KEYVAULT_NAME` secret.
-
-## Grant Key Vault Access
-
-The service principal needs permission to read secrets:
-
-```bash
-# Get the service principal's object ID
-SP_OBJECT_ID=$(az ad sp list --display-name "github-actions-live-blog-writer" --query "[0].id" -o tsv)
-
-# Grant Key Vault access
-az keyvault set-policy --name your-keyvault-name \
-  --object-id $SP_OBJECT_ID \
-  --secret-permissions get list
-```
-
-## Workflow Triggers
-
-The workflow runs on:
-
-- **Push to main**: Automatically builds when code is merged
-- **Pull requests**: Builds PRs to verify they compile correctly
-- **Manual dispatch**: Run manually from Actions tab
-
-## Artifacts
-
-The built `.vsix` file is uploaded as an artifact and retained for 30 days. Download from the workflow run page.
-
-## Local Development
-
-For local builds without GitHub Actions, see the main [`OAUTH_CREDENTIALS_SETUP.md`](../../docs/OAUTH_CREDENTIALS_SETUP.md) file for instructions on using the PowerShell script or `.env` file.
+Keep required reviewers on the [GitHub environment](https://github.com/alvinashcraft/live-blog-writer/settings/environments). Update both policies if the workflow or environment is renamed. Only the two publishing jobs can request OIDC tokens, and only the release attachment job can write repository contents.

@@ -184,32 +184,19 @@ live-blog-writer/
 
 ### Dependencies
 
-- **Production**:
-  - axios@1.12.2 (HTTP client for all API calls)
-  
-- **Development**:
-  - @types/vscode@1.85.0 (VS Code API types)
-  - @types/node@20.x (Node.js types)
-  - typescript@5.3.0 (TypeScript compiler)
-  - webpack@5.103.0 (Module bundler)
-  - webpack-cli@6.0.1 (Webpack command line)
-  - ts-loader@9.5.4 (TypeScript loader for webpack)
-  - eslint@8.54.0 (Code linting)
-  - @typescript-eslint/eslint-plugin@6.13.0 (TS linting rules)
-  - @typescript-eslint/parser@6.13.0 (TS parser for ESLint)
-  - @vscode/test-electron@2.3.8 (Extension testing)
+See [`package.json`](../package.json) for runtime and development dependencies. The `tsc` command uses TypeScript 7 (`@typescript/native`). Webpack's `ts-loader`, ESLint and the localization tests use the TypeScript 6 API through the `typescript` compatibility alias.
 
 ### Key Technologies
 
-- **Language**: TypeScript 5.3
-- **Build System**: Webpack 5 with DefinePlugin for credential injection
+- **Language**: TypeScript
+- **Build System**: Webpack 5
 - **Editor**: TinyMCE 6 (CDN-hosted)
 - **APIs**:
   - WordPress REST API v2 (application password auth)
   - Blogger API v3 (OAuth 2.0 with PKCE)
   - Ghost Admin API (JWT HS256 auth)
   - Substack API (email/password or cookie auth)
-- **HTTP Client**: Axios 1.12.2
+- **HTTP Client**: Axios
 - **Platform**: VS Code Extension API 1.85.0+
 - **Security**: VS Code SecretStorage API for credential storage
 - **OAuth**: PKCE (RFC 7636) with S256 challenge method
@@ -218,7 +205,6 @@ live-blog-writer/
 
 - **Webpack Build**:
   - Bundles all code into single `dist/extension.js` for faster loading
-  - DefinePlugin injects OAuth credentials at build time from `.env` file
   - Separate dev/production builds for optimization
 - **Multi-Blog Architecture**:
   - Array-based configuration (`liveBlogWriter.blogs`) allows multiple blogs per platform
@@ -371,14 +357,7 @@ npm run package
 
 ### Environment Setup
 
-1. **Create `.env` file** (required for OAuth):
-
-   ```env
-   GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
-   GOOGLE_CLIENT_SECRET=your-client-secret
-   ```
-
-1. **Install dependencies**:
+1. **Install dependencies** with Node.js 24, the version used by GitHub Actions:
 
    ```bash
    npm install
@@ -396,43 +375,7 @@ npm run package
 
 ## Publishing
 
-### Package Extension
-
-```bash
-# Install VSCE globally (one-time)
-npm install -g @vscode/vsce
-
-# Create VSIX package
-npm run package
-```
-
-### Publish to Marketplace
-
-```bash
-# Publish directly
-npm run publish
-
-# Or publish manually
-vsce publish
-```
-
-### Prerequisites for Publishing
-
-1. **Marketplace Account**:
-   - Create publisher account on [VS Code Marketplace](https://marketplace.visualstudio.com/manage)
-   - Note your publisher name
-1. **Personal Access Token (PAT)**:
-   - Generate PAT from [Azure DevOps](https://dev.azure.com)
-   - Scope: Marketplace > Manage
-1. **Login**:
-
-   ```bash
-   vsce login <publisher-name>
-   ```
-
-1. **Update Version**:
-   - Increment version in `package.json`
-   - Update `docs/CHANGELOG.md`
+Run `npm test` and `npm run package` locally. After merging, create the matching version tag while publishing the GitHub release. The [release workflow](../.github/workflows/README.md) uses Trusted Publishing for Visual Studio Marketplace and Open VSX. The local `publish:all` script is a separate, token-based fallback and is not used by Actions.
 
 ## Security Architecture
 
@@ -440,7 +383,7 @@ vsce publish
 
 - **SecretStorage API**: All credentials stored in VS Code's secure storage (encrypted)
 - **Per-blog credentials**: Pattern `liveBlogWriter.{platform}.{blogName}.{credentialType}`
-- **OAuth credentials**: Client ID/Secret injected at build time via webpack DefinePlugin
+- **OAuth credentials**: Blogger users configure their own Google OAuth client at runtime
 - **No plain text**: Credentials never stored in workspace settings JSON
 
 ### Authentication Methods
@@ -452,7 +395,7 @@ vsce publish
 
 ### Security Best Practices Implemented
 
-- ✅ No hardcoded credentials (webpack DefinePlugin injection)
+- ✅ No credentials bundled in the VSIX
 - ✅ SecretStorage API for all user credentials
 - ✅ OAuth 2.0 with PKCE (RFC 7636) - S256 challenge method
 - ✅ XSS prevention via data attributes and event delegation

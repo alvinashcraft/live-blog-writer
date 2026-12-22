@@ -2,6 +2,19 @@
 
 All notable changes to the "live-blog-writer" extension will be documented in this file.
 
+## [1.5.0] - 2026-12-22
+
+### Added
+
+- Polish and Czech translations for commands, settings, prompts, messages and editor panels.
+- Automated checks for missing translations, placeholders and icons in all seven translated locales.
+
+### Changed
+
+- Publishing a GitHub release now builds one VSIX, publishes it to Visual Studio Marketplace and Open VSX using Trusted Publishing (OIDC), and attaches it to the release.
+- Updated Markdown rendering, TypeScript, Webpack, linting and publishing dependencies. The minimum VS Code version remains 1.85.0.
+- Ghost now shows published and scheduled statuses in the selected display language.
+
 ## [1.4.2] - 2026-12-04
 
 ### 🔒 Security
