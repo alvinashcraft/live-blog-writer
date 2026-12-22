@@ -34,7 +34,7 @@ Thank you for your interest in contributing to Live Blog Writer! This document p
 
 ### Prerequisites
 
-- Node.js (v20.x or later)
+- Node.js 24 (matches the release workflow)
 - npm (v10.x or later)
 - VS Code (v1.85.0 or later)
 
@@ -190,6 +190,7 @@ The extension supports localization via VS Code's native l10n API. Each language
 1. Keep proper nouns (WordPress, Blogger, Ghost, Substack, Dev.to) untranslated
 1. Keep technical terms (API, URL, HTML, Markdown, OAuth) untranslated
 1. Keep `command.category` and `configuration.title` as "Live Blog Writer" (product name)
+1. Run `npm test` to check translation keys, placeholders, and icons
 1. Test by setting VS Code's display language to your locale
 
 ### Currently Supported Languages
@@ -200,6 +201,8 @@ The extension supports localization via VS Code's native l10n API. Each language
 - Portuguese (pt)
 - Italian (it)
 - French (fr)
+- Polish (pl)
+- Czech (cs)
 
 ## Reporting Bugs
 

@@ -34,7 +34,7 @@ Add a new blog from WordPress, Blogger, Ghost, Substack, or Dev.to:
 - **Edit Published Posts**: Fetch and edit posts that are already published on your blog
 - **Post Templates**: Save and reuse post structures for consistent formatting
 - **Keyboard Shortcuts**: Quick access to common actions (New Post, Save Draft, Publish)
-- **Localization**: Full internationalization support (English, Spanish, German, Portuguese, Italian, and French included)
+- **Localization**: English, Spanish, German, Portuguese, Italian, French, Polish, and Czech
 - **Metadata Management**: Easy-to-use left panel for managing post details:
   - Blog selection dropdown
   - Post title
@@ -254,6 +254,8 @@ The extension supports multiple languages. Currently included:
 - **Portuguese** (pt)
 - **Italian** (it)
 - **French** (fr)
+- **Polish** (pl)
+- **Czech** (cs)
 
 The extension automatically uses your VS Code display language. To add a new language, contribute translations via the [GitHub repository](https://github.com/alvinashcraft/live-blog-writer).
 
@@ -371,6 +373,8 @@ Run the command:
 
 ### Building from Source
 
+Use Node.js 24 to match the release workflow.
+
 ```bash
 npm install
 npm run compile
@@ -384,6 +388,8 @@ npm run compile
 
 ### Running Tests
 
+This compiles TypeScript, runs ESLint, and checks the translated commands, settings, and runtime messages.
+
 ```bash
 npm test
 ```
@@ -393,7 +399,7 @@ npm test
 - [`docs/GOOGLE_OAUTH_SETUP.md`](docs/GOOGLE_OAUTH_SETUP.md) - User-facing guide for setting up Google OAuth
 - [`docs/BLOGGER_OAUTH_SETUP.md`](docs/BLOGGER_OAUTH_SETUP.md) - Technical documentation for Blogger OAuth implementation
 - [`docs/QUICKSTART.md`](docs/QUICKSTART.md) - Quick start guide for new users
-- [`.github/workflows/README.md`](.github/workflows/README.md) - GitHub Actions CI/CD setup
+- [`.github/workflows/README.md`](.github/workflows/README.md) - Release process and Trusted Publishing setup
 
 ## Contributing
 
@@ -411,7 +417,7 @@ See [LICENSE](LICENSE) file for details.
 - [x] Draft management (list and edit existing drafts)
 - [x] Edit published posts feature
 - [x] Keyboard shortcuts for common actions
-- [x] Localization support (English, Spanish, German, Portuguese, Italian, French)
+- [x] Localization support (English, Spanish, German, Portuguese, Italian, French, Polish, Czech)
 - [x] Post templates (save and reuse)
 - [ ] Support for featured images
 - [ ] Direct image upload to blog platforms
